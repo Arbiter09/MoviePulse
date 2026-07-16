@@ -1,0 +1,25 @@
+{
+  "tool": "locust",
+  "config": {
+    "concurrent_users": 200,
+    "spawn_rate": 50,
+    "run_time_seconds": 45,
+    "target": "http://127.0.0.1:8000",
+    "traffic_mix": "90% precomputed/cached user_ids, 10% cold (uncached) user_ids, plus a small share of /health checks"
+  },
+  "results": {
+    "total_requests": 48468,
+    "failure_count": 0,
+    "requests_per_second": 1087.29,
+    "median_ms": 1,
+    "average_ms": 1.907,
+    "min_ms": 0.46,
+    "max_ms": 58.21,
+    "p90_ms": 2,
+    "p95_ms": 10,
+    "p98_ms": 16,
+    "p99_ms": 18,
+    "p99_9_ms": 52
+  },
+  "notes": "0 failures across 48,468 requests at 200 concurrent users sustained over 45s. Full per-endpoint breakdown in locust_report_stats.csv."
+}
