@@ -22,7 +22,7 @@ def health(request: Request) -> HealthResponse:
     return HealthResponse(
         status="ok",
         model_loaded=state.model is not None,
-        redis_connected=False,
+        redis_connected=state.cache.ping(),
         n_users=state.model.n_users,
         n_movies=state.model.n_movies,
     )
@@ -40,6 +40,17 @@ def get_recommendations(request: Request, user_id: int, top_n: int = 10) -> Reco
     if user_idx is None:
         raise HTTPException(status_code=404, detail=f"Unknown user_id: {user_id}")
 
+    cached = state.cache.get(user_id, top_n)
+    if cached is not None:
+        latency_ms = (time.perf_counter() - t0) * 1000
+        return RecommendationResponse(
+            user_id=user_id,
+            top_n=top_n,
+            recommendations=[RecommendationItem(**item) for item in cached],
+            cached=True,
+            latency_ms=latency_ms,
+        )
+
     seen = state.model.seen_items(user_idx)
     recs = state.model.recommend(user_idx, top_n=top_n, exclude_movie_idx=seen)
 
@@ -51,6 +62,8 @@ def get_recommendations(request: Request, user_id: int, top_n: int = 10) -> Reco
         items.append(
             RecommendationItem(movie_id=meta.movie_id, title=meta.title, genres=meta.genres, score=score, rank=rank)
         )
+
+    state.cache.set(user_id, top_n, [item.model_dump() for item in items])
 
     latency_ms = (time.perf_counter() - t0) * 1000
     return RecommendationResponse(

@@ -34,9 +34,29 @@ class _FakeModel(BaseRecommender):
         return np.array([1.0, 2.0, 5.0, 3.0])
 
 
+class _FakeCache:
+    """In-memory stand-in for RecommendationCache, so routes tests don't
+    need a live Redis connection."""
+
+    def __init__(self) -> None:
+        self._store: dict[tuple[int, int], list[dict]] = {}
+        self.set_calls = 0
+
+    def get(self, user_id: int, top_n: int):
+        return self._store.get((user_id, top_n))
+
+    def set(self, user_id: int, top_n: int, recommendations) -> None:
+        self._store[(user_id, top_n)] = recommendations
+        self.set_calls += 1
+
+    def ping(self) -> bool:
+        return True
+
+
 class _FakeAppState:
     def __init__(self) -> None:
         self.model = _FakeModel()
+        self.cache = _FakeCache()
         self.user_id_to_idx = {101: 0, 102: 1}
         self.movie_idx_to_meta = {
             0: MovieMeta(movie_id=10, movie_idx=0, title="Movie A", genres="Comedy"),
@@ -100,3 +120,19 @@ def test_root_endpoint_not_registered_on_bare_router(client: TestClient):
     # "/" is defined on the app in main.py, not the router under test here.
     resp = client.get("/")
     assert resp.status_code == 404
+
+
+def test_recommendations_are_cached_after_first_request(client: TestClient):
+    app_state: _FakeAppState = client.app.state.moviepulse
+    assert app_state.cache.set_calls == 0
+
+    first = client.get("/recommendations/101?top_n=2")
+    assert first.json()["cached"] is False
+    assert app_state.cache.set_calls == 1
+
+    second = client.get("/recommendations/101?top_n=2")
+    assert second.json()["cached"] is True
+    # cached response body (minus cached flag/latency) matches the original
+    assert second.json()["recommendations"] == first.json()["recommendations"]
+    # set() should not be called again on a cache hit
+    assert app_state.cache.set_calls == 1
