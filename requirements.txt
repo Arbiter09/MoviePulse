@@ -1,0 +1,34 @@
+# Core numerics / ML
+numpy==2.1.3
+scipy==1.14.1
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+
+# API / serving
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.9.2
+pydantic-settings==2.6.1
+
+# Caching
+redis==5.2.0
+
+# Persistence
+SQLAlchemy==2.0.36
+psycopg2-binary==2.9.10
+alembic==1.14.0
+
+# Utilities
+python-dotenv==1.0.1
+requests==2.32.3
+tqdm==4.67.1
+
+# Testing
+pytest==8.3.4
+pytest-cov==6.0.0
+httpx==0.27.2
+fakeredis==2.26.1
+
+# Load testing
+locust==2.32.4
