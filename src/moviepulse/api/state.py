@@ -37,7 +37,7 @@ class AppState:
     settings: Settings
 
 
-def _load_id_lookups() -> tuple[dict[int, int], dict[int, MovieMeta]]:
+def load_id_lookups() -> tuple[dict[int, int], dict[int, MovieMeta]]:
     engine = get_engine()
     user_id_to_idx: dict[int, int] = {}
     movie_idx_to_meta: dict[int, MovieMeta] = {}
@@ -62,7 +62,7 @@ def build_app_state(settings: Settings | None = None) -> AppState:
     model_path = settings.resolve_path(settings.hybrid_model_path)
     model = load_hybrid_model(model_path)
 
-    user_id_to_idx, movie_idx_to_meta = _load_id_lookups()
+    user_id_to_idx, movie_idx_to_meta = load_id_lookups()
 
     redis_client = redis.Redis.from_url(settings.redis_connection_url, decode_responses=True)
     cache = RecommendationCache(redis_client, ttl_seconds=settings.redis_ttl_seconds, model_version=MODEL_VERSION)
