@@ -41,9 +41,16 @@ class BaseRecommender(ABC):
     ) -> list[tuple[int, float]]:
         """Return the top_n (movie_idx, score) pairs for a user, highest first."""
         scores = self.predict_scores_for_user(user_idx).astype(float)
+        n_excluded = 0
         if exclude_movie_idx is not None and len(exclude_movie_idx) > 0:
             scores[exclude_movie_idx] = -np.inf
-        top_n = min(top_n, len(scores))
+            n_excluded = len(np.unique(exclude_movie_idx))
+        # Cap top_n to the number of *eligible* (non-excluded) candidates,
+        # otherwise a small catalog with heavy exclusions could return
+        # -inf-scored, already-excluded items to pad out the list.
+        top_n = max(0, min(top_n, len(scores) - n_excluded))
+        if top_n == 0:
+            return []
         top_idx = np.argpartition(-scores, top_n - 1)[:top_n]
         top_idx = top_idx[np.argsort(-scores[top_idx])]
         return [(int(i), float(scores[i])) for i in top_idx]
