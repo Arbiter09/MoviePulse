@@ -30,11 +30,15 @@ from moviepulse.models.baseline import GlobalMeanBaseline  # noqa: E402
 from moviepulse.models.content import ContentBasedRecommender  # noqa: E402
 from moviepulse.models.content_features import build_item_features  # noqa: E402
 from moviepulse.models.hybrid import HybridRecommender, tune_hybrid_weight  # noqa: E402
+from moviepulse.evaluation.ranking import precision_at_k  # noqa: E402
 
 PROCESSED_DIR = REPO_ROOT / "data" / "processed"
 RESULTS_DIR = REPO_ROOT / "results"
 
-ALS_PARAMS = dict(n_factors=50, reg=0.08, bias_reg=5.0, n_iterations=15)
+# n_factors/reg here come straight from the winning configuration in
+# results/hyperparameter_tuning_summary.json (56-combo x 5-fold search),
+# so this script's final numbers reflect the actual tuned model.
+ALS_PARAMS = dict(n_factors=100, reg=0.08, bias_reg=5.0, n_iterations=15)
 CONTENT_PARAMS = dict(top_k=50)
 
 
@@ -104,6 +108,13 @@ def main() -> int:
     ]:
         print(f"{name:<28}{value:>8.4f}{improvement_pct(baseline_rmse, value):>15.2f}%")
 
+    print("\nComputing Precision@10 for the hybrid model on the test split...")
+    precision_hybrid = precision_at_k(hybrid, train_df, test_df, k=10, relevance_threshold=4.0)
+    precision_baseline = precision_at_k(baseline, train_df, test_df, k=10, relevance_threshold=4.0)
+    print(f"  Hybrid Precision@10:   {precision_hybrid['precision_at_k']:.4f}"
+          f"  ({precision_hybrid['n_users_evaluated']:,} users evaluated)")
+    print(f"  Baseline Precision@10: {precision_baseline['precision_at_k']:.4f}")
+
     summary = {
         "best_alpha_max": best_alpha_max,
         "best_tau": best_tau,
@@ -113,6 +124,14 @@ def main() -> int:
         "hybrid_rmse": hybrid_rmse,
         "als_improvement_pct": improvement_pct(baseline_rmse, als_rmse),
         "hybrid_improvement_pct": improvement_pct(baseline_rmse, hybrid_rmse),
+        "hybrid_precision_at_10": precision_hybrid["precision_at_k"],
+        "baseline_precision_at_10": precision_baseline["precision_at_k"],
+        "n_users_evaluated_precision": precision_hybrid["n_users_evaluated"],
+        "precision_at_10_relative_lift_pct": (
+            (precision_hybrid["precision_at_k"] - precision_baseline["precision_at_k"])
+            / precision_baseline["precision_at_k"]
+            * 100
+        ),
         "als_params": ALS_PARAMS,
         "content_params": CONTENT_PARAMS,
     }
