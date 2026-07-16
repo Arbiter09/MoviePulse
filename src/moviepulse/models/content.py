@@ -63,6 +63,13 @@ class ContentBasedRecommender(BaseRecommender):
         self._by_user = sp.csr_matrix((ratings, (user_idx, movie_idx)), shape=(n_users, n_movies))
         return self
 
+    def seen_items(self, user_idx: int) -> np.ndarray:
+        """Movie indices this user has already rated (train-time), used to
+        exclude already-seen items from recommendations."""
+        assert self._by_user is not None, "call fit() first"
+        indptr, indices = self._by_user.indptr, self._by_user.indices
+        return indices[indptr[user_idx] : indptr[user_idx + 1]]
+
     def predict(self, user_idx: np.ndarray, movie_idx: np.ndarray) -> np.ndarray:
         assert self.similarity_ is not None and self._by_user is not None, "call fit() first"
         user_idx = np.asarray(user_idx)

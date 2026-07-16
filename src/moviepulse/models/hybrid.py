@@ -89,6 +89,11 @@ class HybridRecommender(BaseRecommender):
         blended = alpha_item * als_pred + (1 - alpha_item) * content_pred
         return self.clip_ratings(blended)
 
+    def seen_items(self, user_idx: int) -> np.ndarray:
+        """Movie indices this user has already rated, for excluding
+        already-seen items from a recommendation list."""
+        return self.content.seen_items(user_idx)
+
     def predict_components(self, user_idx: np.ndarray, movie_idx: np.ndarray) -> dict[str, np.ndarray]:
         """Expose the individual component predictions, mainly for debugging/analysis."""
         als_pred = self.als.predict(user_idx, movie_idx)
