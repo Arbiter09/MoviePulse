@@ -1,0 +1,19 @@
+{
+  "best_alpha_max": 1.0,
+  "best_tau": 3.0,
+  "baseline_rmse": 1.1167726143508896,
+  "als_rmse": 0.8523816734526913,
+  "content_rmse": 1.0042897442124645,
+  "hybrid_rmse": 0.852202631658399,
+  "als_improvement_pct": 23.674554470685354,
+  "hybrid_improvement_pct": 23.690586543104715,
+  "als_params": {
+    "n_factors": 50,
+    "reg": 0.08,
+    "bias_reg": 5.0,
+    "n_iterations": 15
+  },
+  "content_params": {
+    "top_k": 50
+  }
+}
