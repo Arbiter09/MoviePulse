@@ -1,0 +1,49 @@
+## Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+## Environment
+.env
+.env.local
+
+## Data (large / downloaded artifacts — fetched via scripts, not committed)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+## Trained model artifacts (regenerated via training scripts)
+artifacts/*.npz
+artifacts/*.pkl
+artifacts/*.joblib
+!artifacts/.gitkeep
+
+## Notebooks checkpoints
+.ipynb_checkpoints/
+
+## OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+## Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+## Logs
+*.log
+
+## Locust
+.locust/
