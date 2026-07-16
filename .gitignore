@@ -24,6 +24,7 @@ data/processed/*
 artifacts/*.npz
 artifacts/*.pkl
 artifacts/*.joblib
+artifacts/*.meta.json
 !artifacts/.gitkeep
 
 ## Notebooks checkpoints
