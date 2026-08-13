@@ -1,0 +1,14 @@
+{
+  "ratings_raw": 1000209,
+  "ratings_clean": 1000209,
+  "train_rows": 797758,
+  "test_rows": 202451,
+  "test_fraction_requested": 0.2,
+  "test_fraction_actual": 0.2024,
+  "users_total": 6040,
+  "users_in_train": 6040,
+  "users_in_test": 6040,
+  "movies_in_catalog": 3883,
+  "movies_rated": 3706,
+  "warehouse": "warehouse"
+}
