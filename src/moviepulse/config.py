@@ -46,9 +46,6 @@ class Settings(BaseSettings):
     # Model artifacts
     model_artifact_dir: str = "artifacts"
     als_model_path: str = "artifacts/als_factors.npz"
-    # Retained while the NumPy hybrid still backs the serving path; the Spark
-    # ALS factor artifact above replaces it.
-    hybrid_model_path: str = "artifacts/hybrid_model.npz"
 
     # TMDB enrichment (optional; scripts/enrich_tmdb.py is a no-op without it)
     tmdb_api_key: str | None = None

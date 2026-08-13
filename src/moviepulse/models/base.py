@@ -1,8 +1,9 @@
 """Shared interface for all recommenders in this project.
 
-Every model (baseline, ALS, content-based, hybrid) implements the same
-small contract so the evaluation harness and API layer can work with any
-of them interchangeably.
+Every model (global-mean baseline, the NumPy ALS used for the
+regularization comparison, and the served Spark ALS factors) implements
+the same small contract so the evaluation harness and API layer can work
+with any of them interchangeably.
 """
 
 from __future__ import annotations

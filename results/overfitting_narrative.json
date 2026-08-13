@@ -1,0 +1,31 @@
+{
+  "config": {
+    "n_factors": 50,
+    "reg": 0.1,
+    "iterations": 15
+  },
+  "models": {
+    "global_mean_baseline": {
+      "train_rmse": 1.1103,
+      "test_rmse": 1.1464,
+      "generalization_gap": 0.0361
+    },
+    "plain_l2_als": {
+      "train_rmse": 0.4736,
+      "test_rmse": 1.2121,
+      "generalization_gap": 0.7385,
+      "fit_seconds": 6.9
+    },
+    "als_wr": {
+      "train_rmse": 0.7785,
+      "test_rmse": 0.8771,
+      "generalization_gap": 0.0986,
+      "fit_seconds": 6.8
+    }
+  },
+  "findings": {
+    "l2_overfits": true,
+    "l2_worse_than_baseline_on_test": true,
+    "als_wr_improvement_over_l2_pct": 27.64
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "config": {
+    "rank": 100,
+    "reg_param": 0.08,
+    "max_iter": 15,
+    "seed": 42,
+    "bias_damping": 5.0
+  },
+  "als": {
+    "train_rmse": 0.7023,
+    "test_rmse": 0.8726,
+    "fit_seconds": 12.0
+  },
+  "als_bias": {
+    "train_rmse": 0.7044,
+    "test_rmse": 0.8869,
+    "fit_seconds": 11.5
+  },
+  "serving_variant": "als",
+  "artifact": {
+    "n_users": 6040,
+    "n_movies": 3667,
+    "rank": 100,
+    "seen_interactions": 797758,
+    "path": "/Users/jas/Projects/MoviePulse/artifacts/als_factors.npz",
+    "size_mb": 5.1
+  }
+}

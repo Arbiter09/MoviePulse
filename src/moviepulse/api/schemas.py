@@ -9,7 +9,7 @@ class RecommendationItem(BaseModel):
     movie_id: int = Field(..., description="Original MovieLens movie ID")
     title: str
     genres: str
-    score: float = Field(..., description="Predicted rating from the hybrid model, in [1, 5]")
+    score: float = Field(..., description="Predicted rating in [1, 5]")
     rank: int
 
 

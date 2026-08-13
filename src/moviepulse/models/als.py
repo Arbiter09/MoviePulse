@@ -40,13 +40,29 @@ class ALSRecommender(BaseRecommender):
         n_iterations: int = 15,
         random_state: int = 42,
         verbose: bool = False,
+        scale_reg: bool = True,
     ) -> None:
+        """
+        scale_reg
+            True  -> ALS-WR (Zhou et al. 2008): the ridge penalty on each
+                     user/item is multiplied by that entity's rating count.
+            False -> plain L2: one fixed lambda for everyone, regardless of
+                     how much evidence supports the row.
+
+            This toggle exists to make the overfitting comparison in
+            scripts/overfitting_narrative.py reproducible. It is not
+            expressible in Spark MLlib, whose ALS always applies the
+            count-scaled form with no option to disable it — which is why
+            this NumPy implementation is retained alongside the MLlib
+            training path.
+        """
         self.n_factors = n_factors
         self.reg = reg
         self.bias_reg = bias_reg
         self.n_iterations = n_iterations
         self.random_state = random_state
         self.verbose = verbose
+        self.scale_reg = scale_reg
 
         self.n_users = 0
         self.n_movies = 0
@@ -130,10 +146,11 @@ class ALSRecommender(BaseRecommender):
         column positions. `other_factors` is that other entity's current
         factor matrix.
 
-        Uses ALS-WR style regularization (Zhou et al., 2008): the ridge
-        penalty for a row is scaled by that row's own rating count, so
-        heavily-rated users/items and sparsely-rated ones are regularized
-        proportionally rather than with one fixed lambda for everyone.
+        With `scale_reg=True` (the default) this is ALS-WR regularization
+        (Zhou et al., 2008): the ridge penalty for a row is scaled by that
+        row's own rating count, so heavily-rated and sparsely-rated
+        users/items are regularized proportionally rather than with one
+        fixed lambda for everyone. With `scale_reg=False` it is plain L2.
         """
         n_rows = by_row.shape[0]
         k = other_factors.shape[1]
@@ -158,7 +175,10 @@ class ALSRecommender(BaseRecommender):
                 vals = data[start:end]
                 F = other_factors[cols]  # (n_ratings_for_row, k)
                 residual = vals - mu - row_bias[row] - col_bias[cols]
-                A = F.T @ F + self.reg * len(cols) * eye_k
+                # ALS-WR scales the penalty by this row's rating count;
+                # plain L2 applies the same lambda to every row.
+                penalty = self.reg * (len(cols) if self.scale_reg else 1.0)
+                A = F.T @ F + penalty * eye_k
                 b = F.T @ residual
                 out[row] = np.linalg.solve(A, b)
 
