@@ -76,7 +76,14 @@ def build_app_state(settings: Settings | None = None) -> AppState:
     user_id_to_idx, movie_idx_to_meta = load_id_lookups(model)
 
     redis_client = redis.Redis.from_url(settings.redis_connection_url, decode_responses=True)
-    cache = RecommendationCache(redis_client, ttl_seconds=settings.redis_ttl_seconds, model_version=MODEL_VERSION)
+    # Note: no pinned version. The cache resolves
+    # `moviepulse:current_model_version` on every read, so a batch job that
+    # publishes a new version cuts traffic over without restarting the API.
+    # MODEL_VERSION is only the fallback for a deployment where the batch
+    # has never run.
+    cache = RecommendationCache(
+        redis_client, ttl_seconds=settings.redis_ttl_seconds, fallback_version=MODEL_VERSION
+    )
 
     return AppState(
         model=model,
