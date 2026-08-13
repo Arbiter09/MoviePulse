@@ -1,0 +1,91 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "duration_per_level_s": 15.0,
+  "note": "Closed-loop with no think time, so in-flight concurrency equals the worker count. Throughput and latency in a single row were measured together and may be quoted together; rows may not be mixed.",
+  "levels": [
+    {
+      "concurrency": 1,
+      "duration_s": 15.0,
+      "requests": 19313,
+      "errors": 0,
+      "throughput_rps": 1287.5,
+      "mean_ms": 0.776,
+      "median_ms": 0.736,
+      "p95_ms": 0.998,
+      "p99_ms": 1.661,
+      "implied_concurrency": 1.0,
+      "littles_law_drift_pct": 0.1,
+      "consistent": true
+    },
+    {
+      "concurrency": 2,
+      "duration_s": 15.0,
+      "requests": 28000,
+      "errors": 0,
+      "throughput_rps": 1866.6,
+      "mean_ms": 1.07,
+      "median_ms": 0.993,
+      "p95_ms": 1.454,
+      "p99_ms": 2.658,
+      "implied_concurrency": 2.0,
+      "littles_law_drift_pct": 0.1,
+      "consistent": true
+    },
+    {
+      "concurrency": 4,
+      "duration_s": 15.0,
+      "requests": 40550,
+      "errors": 0,
+      "throughput_rps": 2703.1,
+      "mean_ms": 1.479,
+      "median_ms": 1.416,
+      "p95_ms": 2.122,
+      "p99_ms": 2.813,
+      "implied_concurrency": 4.0,
+      "littles_law_drift_pct": 0.1,
+      "consistent": true
+    },
+    {
+      "concurrency": 8,
+      "duration_s": 15.0,
+      "requests": 47175,
+      "errors": 0,
+      "throughput_rps": 3144.5,
+      "mean_ms": 2.543,
+      "median_ms": 2.271,
+      "p95_ms": 4.083,
+      "p99_ms": 7.046,
+      "implied_concurrency": 8.0,
+      "littles_law_drift_pct": 0.1,
+      "consistent": true
+    },
+    {
+      "concurrency": 16,
+      "duration_s": 15.0,
+      "requests": 45837,
+      "errors": 0,
+      "throughput_rps": 3054.8,
+      "mean_ms": 5.235,
+      "median_ms": 4.622,
+      "p95_ms": 9.378,
+      "p99_ms": 15.258,
+      "implied_concurrency": 15.99,
+      "littles_law_drift_pct": 0.1,
+      "consistent": true
+    }
+  ],
+  "peak_consistent": {
+    "concurrency": 8,
+    "duration_s": 15.0,
+    "requests": 47175,
+    "errors": 0,
+    "throughput_rps": 3144.5,
+    "mean_ms": 2.543,
+    "median_ms": 2.271,
+    "p95_ms": 4.083,
+    "p99_ms": 7.046,
+    "implied_concurrency": 8.0,
+    "littles_law_drift_pct": 0.1,
+    "consistent": true
+  }
+}

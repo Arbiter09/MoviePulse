@@ -1,0 +1,23 @@
+{
+  "uncached": {
+    "phase": "uncached",
+    "n": 200,
+    "mean_ms": 0.94,
+    "median_ms": 0.9,
+    "p95_ms": 1.215,
+    "p99_ms": 1.506,
+    "min_ms": 0.779,
+    "max_ms": 2.637
+  },
+  "cached": {
+    "phase": "cached",
+    "n": 200,
+    "mean_ms": 0.705,
+    "median_ms": 0.685,
+    "p95_ms": 0.893,
+    "p99_ms": 1.009,
+    "min_ms": 0.597,
+    "max_ms": 1.321
+  },
+  "n_errors": 0
+}

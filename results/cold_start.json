@@ -1,0 +1,50 @@
+{
+  "threshold": 20,
+  "catalog": {
+    "threshold": 20,
+    "total_items": 3883,
+    "rated_items": 3667,
+    "cold_items": 1007,
+    "cold_share_of_catalog": 0.2593,
+    "cold_share_of_rated": 0.2746
+  },
+  "rmse_by_rating_count": {
+    "1-5": {
+      "n": 340,
+      "rmse": 1.3275
+    },
+    "5-10": {
+      "n": 691,
+      "rmse": 1.0678
+    },
+    "10-20": {
+      "n": 1759,
+      "rmse": 0.9794
+    },
+    "20-50": {
+      "n": 7917,
+      "rmse": 0.9385
+    },
+    "50-100": {
+      "n": 13916,
+      "rmse": 0.9186
+    },
+    "100-500": {
+      "n": 93049,
+      "rmse": 0.8661
+    },
+    "500-+": {
+      "n": 84725,
+      "rmse": 0.8579
+    }
+  },
+  "cold_slice_blend": {
+    "evaluated": true,
+    "embeddings_with_overview": 0,
+    "cold_rows": 2790,
+    "als_only_rmse": 1.0497,
+    "blended_rmse": 1.0705,
+    "improvement_pct": -1.98,
+    "blend_helps": false
+  }
+}

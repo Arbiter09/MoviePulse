@@ -1,0 +1,18 @@
+{
+  "config": {
+    "rank": 80,
+    "reg_param": 0.08,
+    "max_iter": 10
+  },
+  "k": 10,
+  "spark_ranking_evaluator": 0.04923,
+  "numpy_reimplementation": 0.049607,
+  "absolute_difference": 0.000376,
+  "agree": true,
+  "users_evaluated": {
+    "spark": 5976,
+    "numpy": 5975
+  },
+  "popularity_baseline": 0.07843,
+  "als_beats_popularity": false
+}
