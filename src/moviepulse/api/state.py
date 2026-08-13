@@ -1,5 +1,5 @@
 """Application state assembled once at startup: the trained model,
-DB-backed ID/metadata lookups, and the Redis cache client. Held on
+MongoDB-backed ID/metadata lookups, and the Redis cache client. Held on
 `app.state` so request handlers never re-load any of this per-request.
 """
 
@@ -8,12 +8,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import redis
-from sqlalchemy import select
 
 from moviepulse.caching.recommendation_cache import RecommendationCache
 from moviepulse.config import Settings, get_settings
-from moviepulse.db.models import Movie, User
-from moviepulse.db.session import get_engine
+from moviepulse.db.mongo import movies_collection, ratings_collection
 from moviepulse.models.hybrid import HybridRecommender
 from moviepulse.models.persistence import load_hybrid_model
 
@@ -38,20 +36,33 @@ class AppState:
 
 
 def load_id_lookups() -> tuple[dict[int, int], dict[int, MovieMeta]]:
-    engine = get_engine()
-    user_id_to_idx: dict[int, int] = {}
+    """Build the dense-index lookups the factor matrices are addressed by.
+
+    Matrix factorization needs contiguous zero-based row indices, but
+    MovieLens IDs are sparse. The convention — fixed here and in the Spark
+    ETL — is rank in sorted ID order: users over the IDs present in the
+    ratings log, movies over the full catalog (so a movie with no ratings
+    still holds a stable row and can be scored by the content path).
+
+    These indices are derived from MongoDB rather than stored in it: they
+    are an artifact of how a model is laid out, not a property of the
+    domain data, and persisting them would make the movie documents
+    invalid the moment the catalog grew.
+    """
+    user_ids = sorted(ratings_collection().distinct("userId"))
+    user_id_to_idx = {int(uid): i for i, uid in enumerate(user_ids)}
+
     movie_idx_to_meta: dict[int, MovieMeta] = {}
-
-    with engine.connect() as conn:
-        for user_id, user_idx in conn.execute(select(User.user_id, User.user_idx)):
-            user_id_to_idx[user_id] = user_idx
-
-        for movie_id, movie_idx, title, genres in conn.execute(
-            select(Movie.movie_id, Movie.movie_idx, Movie.title, Movie.genres)
-        ):
-            movie_idx_to_meta[movie_idx] = MovieMeta(
-                movie_id=movie_id, movie_idx=movie_idx, title=title, genres=genres or ""
-            )
+    cursor = movies_collection().find({}, {"movieId": 1, "title": 1, "genres": 1}).sort("movieId", 1)
+    for idx, doc in enumerate(cursor):
+        movie_idx_to_meta[idx] = MovieMeta(
+            movie_id=int(doc["movieId"]),
+            movie_idx=idx,
+            title=doc.get("title", ""),
+            # Stored as an array in MongoDB; the API contract is a
+            # pipe-delimited string, so join on read.
+            genres="|".join(doc.get("genres") or []),
+        )
 
     return user_id_to_idx, movie_idx_to_meta
 

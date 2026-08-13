@@ -5,6 +5,11 @@ pandas==2.2.3
 scikit-learn==1.5.2
 joblib==1.4.2
 
+# Distributed ETL / training. Spark 4.0 requires Java 17 or 21; the Iceberg and
+# MongoDB connector jars are resolved at runtime via spark.jars.packages (see
+# src/moviepulse/spark/session.py), not pinned here.
+pyspark==4.0.1
+
 # API / serving
 fastapi==0.115.5
 uvicorn[standard]==0.32.1
@@ -15,9 +20,7 @@ pydantic-settings==2.6.1
 redis==5.2.0
 
 # Persistence
-SQLAlchemy==2.0.36
-psycopg2-binary==2.9.10
-alembic==1.14.0
+pymongo==4.17.0
 
 # Utilities
 python-dotenv==1.0.1

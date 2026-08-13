@@ -1,4 +1,4 @@
-"""API tests using a fake AppState so they don't require a live Postgres
+"""API tests using a fake AppState so they don't require a live MongoDB
 connection or a trained model artifact on disk — just the routing,
 validation, and response-shaping logic in routes.py."""
 

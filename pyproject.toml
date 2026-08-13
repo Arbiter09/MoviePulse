@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "moviepulse"
 version = "0.1.0"
-description = "Hybrid movie recommendation engine (ALS collaborative filtering + content-based filtering) with a FastAPI serving layer, Redis caching, and PostgreSQL persistence."
+description = "Movie recommendation engine: Spark MLlib ALS over Iceberg tables, sourced from MongoDB, served through FastAPI with a Redis cache."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

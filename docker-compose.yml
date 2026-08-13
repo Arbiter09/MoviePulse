@@ -1,0 +1,45 @@
+# Local development infrastructure for MoviePulse.
+#
+# MongoDB is provided by `mongodb/mongodb-atlas-local`, which bundles `mongod`
+# and `mongot` as a single-node replica set. The `mongot` binary is what backs
+# `$vectorSearch`; the standalone Community Edition preview of it ships for
+# Linux only, so running it in a container is what makes vector search
+# available on macOS/arm64 hosts.
+#
+#   docker compose up -d                      # MongoDB only (default)
+#   docker compose --profile redis up -d      # also start Redis in a container
+#
+# Redis is behind a profile because most developers (and this machine) already
+# run one on :6379; starting a second would fail to bind the port.
+
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:latest
+    container_name: moviepulse-mongo
+    ports:
+      - "${MONGODB_PORT:-27017}:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      # `mongosh` ships inside the image; the deployment is only usable once
+      # the single-node replica set has finished electing itself primary.
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    container_name: moviepulse-redis
+    profiles: ["redis"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mongodb_data:

@@ -23,13 +23,9 @@ class Settings(BaseSettings):
         protected_namespaces=("settings_",),
     )
 
-    # PostgreSQL
-    postgres_host: str = "localhost"
-    postgres_port: int = 5432
-    postgres_db: str = "moviepulse"
-    postgres_user: str = "moviepulse"
-    postgres_password: str = "moviepulse"
-    database_url: str | None = None
+    # MongoDB
+    mongodb_uri: str = "mongodb://localhost:27017/?directConnection=true"
+    mongodb_db: str = "moviepulse"
 
     # Redis
     redis_host: str = "localhost"
@@ -38,23 +34,35 @@ class Settings(BaseSettings):
     redis_url: str | None = None
     redis_ttl_seconds: int = 86400
 
+    # Iceberg / Spark. The warehouse defaults to a local directory for
+    # development; point it at s3://... (and set the catalog IO impl) to run
+    # against object storage without touching the job code.
+    iceberg_catalog: str = "moviepulse"
+    iceberg_warehouse: str = "warehouse"
+    iceberg_namespace: str = "curated"
+    spark_master: str = "local[*]"
+    spark_driver_memory: str = "4g"
+
     # Model artifacts
     model_artifact_dir: str = "artifacts"
+    als_model_path: str = "artifacts/als_factors.npz"
+    # Retained while the NumPy hybrid still backs the serving path; the Spark
+    # ALS factor artifact above replaces it.
     hybrid_model_path: str = "artifacts/hybrid_model.npz"
+
+    # TMDB enrichment (optional; scripts/enrich_tmdb.py is a no-op without it)
+    tmdb_api_key: str | None = None
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_dim: int = 384
+
+    # Cold start: a movie with fewer than this many ratings has unreliable
+    # ALS factors and is a candidate for content-based retrieval instead.
+    cold_start_min_ratings: int = 20
 
     # API
     api_host: str = "0.0.0.0"
     api_port: int = 8000
     top_n_default: int = 10
-
-    @property
-    def sqlalchemy_database_url(self) -> str:
-        if self.database_url:
-            return self.database_url
-        return (
-            f"postgresql+psycopg2://{self.postgres_user}:{self.postgres_password}"
-            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
-        )
 
     @property
     def redis_connection_url(self) -> str:
