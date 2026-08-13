@@ -1,0 +1,262 @@
+{
+  "embeddings_with_overview": 0,
+  "catalog": 3883,
+  "probes": [
+    {
+      "title": "Die Hard (1988)",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "neighbours": [
+        {
+          "title": "Die Hard 2 (1990)",
+          "score": 0.9215,
+          "genres": [
+            "Action",
+            "Thriller"
+          ]
+        },
+        {
+          "title": "Dead Ringers (1988)",
+          "score": 0.8763,
+          "genres": [
+            "Drama",
+            "Thriller"
+          ]
+        },
+        {
+          "title": "Extremities (1986)",
+          "score": 0.868,
+          "genres": [
+            "Drama",
+            "Thriller"
+          ]
+        },
+        {
+          "title": "Baton Rouge (1988)",
+          "score": 0.8634,
+          "genres": [
+            "Thriller"
+          ]
+        },
+        {
+          "title": "No Mercy (1986)",
+          "score": 0.8538,
+          "genres": [
+            "Action",
+            "Thriller"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Toy Story (1995)",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Comedy"
+      ],
+      "neighbours": [
+        {
+          "title": "Toy Story 2 (1999)",
+          "score": 0.9251,
+          "genres": [
+            "Animation",
+            "Children's",
+            "Comedy"
+          ]
+        },
+        {
+          "title": "Goofy Movie, A (1995)",
+          "score": 0.8934,
+          "genres": [
+            "Animation",
+            "Children's",
+            "Comedy",
+            "Romance"
+          ]
+        },
+        {
+          "title": "Gumby: The Movie (1995)",
+          "score": 0.8748,
+          "genres": [
+            "Animation",
+            "Children's"
+          ]
+        },
+        {
+          "title": "Toys (1992)",
+          "score": 0.8659,
+          "genres": [
+            "Action",
+            "Comedy",
+            "Fantasy"
+          ]
+        },
+        {
+          "title": "Kids (1995)",
+          "score": 0.8448,
+          "genres": [
+            "Drama"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Alien (1979)",
+      "genres": [
+        "Action",
+        "Horror",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "neighbours": [
+        {
+          "title": "Alien\u00b3 (1992)",
+          "score": 0.8816,
+          "genres": [
+            "Action",
+            "Horror",
+            "Sci-Fi",
+            "Thriller"
+          ]
+        },
+        {
+          "title": "Saturn 3 (1979)",
+          "score": 0.8503,
+          "genres": [
+            "Adventure",
+            "Sci-Fi",
+            "Thriller"
+          ]
+        },
+        {
+          "title": "Thing, The (1982)",
+          "score": 0.8475,
+          "genres": [
+            "Action",
+            "Horror",
+            "Sci-Fi",
+            "Thriller"
+          ]
+        },
+        {
+          "title": "Alien Escape (1995)",
+          "score": 0.8388,
+          "genres": [
+            "Horror",
+            "Sci-Fi"
+          ]
+        },
+        {
+          "title": "Alien: Resurrection (1997)",
+          "score": 0.8334,
+          "genres": [
+            "Action",
+            "Horror",
+            "Sci-Fi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Godfather, The (1972)",
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "neighbours": [
+        {
+          "title": "Godfather: Part II, The (1974)",
+          "score": 0.945,
+          "genres": [
+            "Action",
+            "Crime",
+            "Drama"
+          ]
+        },
+        {
+          "title": "Godfather: Part III, The (1990)",
+          "score": 0.9081,
+          "genres": [
+            "Action",
+            "Crime",
+            "Drama"
+          ]
+        },
+        {
+          "title": "Mafia! (1998)",
+          "score": 0.8243,
+          "genres": [
+            "Comedy",
+            "Crime"
+          ]
+        },
+        {
+          "title": "Serpico (1973)",
+          "score": 0.8122,
+          "genres": [
+            "Crime",
+            "Drama"
+          ]
+        },
+        {
+          "title": "Corruptor, The (1999)",
+          "score": 0.8107,
+          "genres": [
+            "Action",
+            "Crime",
+            "Drama",
+            "Thriller"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Airplane! (1980)",
+      "genres": [
+        "Comedy"
+      ],
+      "neighbours": [
+        {
+          "title": "Airplane II: The Sequel (1982)",
+          "score": 0.9084,
+          "genres": [
+            "Comedy"
+          ]
+        },
+        {
+          "title": "Air America (1990)",
+          "score": 0.8716,
+          "genres": [
+            "Action",
+            "Comedy"
+          ]
+        },
+        {
+          "title": "Up in Smoke (1978)",
+          "score": 0.8455,
+          "genres": [
+            "Comedy"
+          ]
+        },
+        {
+          "title": "Airheads (1994)",
+          "score": 0.8441,
+          "genres": [
+            "Comedy"
+          ]
+        },
+        {
+          "title": "Private Benjamin (1980)",
+          "score": 0.843,
+          "genres": [
+            "Comedy"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dim": 384,
+  "embedded_this_run": 3883,
+  "embedded_without_overview_this_run": 3883,
+  "catalog_size": 3883,
+  "catalog_embedded": 3883,
+  "catalog_embedded_with_overview": 0,
+  "semantic_coverage": 0.0
+}

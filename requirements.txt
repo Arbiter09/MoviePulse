@@ -21,6 +21,11 @@ redis==5.2.0
 # Persistence
 pymongo==4.17.0
 
+# Content embeddings for cold-start retrieval. Heavy (pulls torch) and
+# imported lazily by scripts/embed_movies.py, so every other entry point in
+# the repo runs without it installed.
+sentence-transformers==5.7.0
+
 # Utilities
 python-dotenv==1.0.1
 requests==2.32.3
