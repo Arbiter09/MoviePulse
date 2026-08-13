@@ -4,10 +4,14 @@
 Requires a running API server (see README) and a Redis instance the
 server is connected to. For each sampled user:
   1. Ensure that user's cache entry is cleared.
-  2. Time the first request (cold — the server computes the hybrid
-     model's prediction and writes the result to Redis).
+  2. Time the first request (cold — the server scores the full catalog
+     from the ALS factor matrices and writes the result to Redis).
   3. Time a second, identical request (warm — served straight from
      Redis).
+
+Both phases are sequential, one request at a time, so these are
+unloaded-latency figures. Throughput under concurrency is a separate
+measurement: scripts/benchmark_throughput.py.
 
 Reports mean/median/p95/p99 for both phases and writes them to
 results/latency_benchmark.json.
@@ -29,6 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from moviepulse.api.state import MODEL_VERSION  # noqa: E402
+from moviepulse.caching.recommendation_cache import RecommendationCache, rec_key  # noqa: E402
 from moviepulse.config import get_settings  # noqa: E402
 
 RESULTS_DIR = REPO_ROOT / "results"
@@ -68,9 +73,12 @@ def main() -> int:
 
     user_ids = list(range(args.user_id_start, args.user_id_start + args.n_users))
 
-    print(f"Clearing cache entries for {len(user_ids)} sample users...")
+    # Clear the version the server is actually reading, which is whatever
+    # the pointer names — not necessarily the compiled-in default.
+    live_version = RecommendationCache(redis_client).current_version() or MODEL_VERSION
+    print(f"Clearing cache entries for {len(user_ids)} sample users (version={live_version})...")
     for uid in user_ids:
-        redis_client.delete(f"moviepulse:recs:{MODEL_VERSION}:user:{uid}:top:{args.top_n}")
+        redis_client.delete(rec_key(uid, args.top_n, live_version))
 
     session = requests.Session()
 
