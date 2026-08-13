@@ -92,7 +92,7 @@ def main() -> int:
         exploded = (
             raw.join(seen, "userId", "left")
             .withColumn("seen", F.coalesce("seen", F.array()))
-            .select("userId", F.explode("recommendations").alias("r"))
+            .select("userId", "seen", F.explode("recommendations").alias("r"))
             .select("userId", "seen", F.col("r.movieId").alias("movieId"), F.col("r.rating").alias("score"))
             .where(~F.array_contains(F.col("seen"), F.col("movieId")))
             .drop("seen")

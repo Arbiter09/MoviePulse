@@ -1,0 +1,51 @@
+{
+  "grid": {
+    "ranks": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100
+    ],
+    "reg_params": [
+      0.02,
+      0.05,
+      0.08,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "n_configurations": 56,
+    "n_folds": 5,
+    "n_model_fits": 280,
+    "max_iter": 10
+  },
+  "cross_validation_seconds": 1347.6,
+  "test_scoring_seconds": 800.5,
+  "untuned": {
+    "rank": 10,
+    "regParam": 0.3,
+    "cv_rmse": 0.95745,
+    "test_rmse": 0.953133,
+    "precision_at_10": 0.000184,
+    "users_evaluated": 5976
+  },
+  "best": {
+    "rank": 80,
+    "regParam": 0.08,
+    "cv_rmse": 0.865812,
+    "test_rmse": 0.876739,
+    "precision_at_10": 0.04923,
+    "users_evaluated": 5976
+  },
+  "delta": {
+    "test_rmse": -0.0764,
+    "test_rmse_pct": 8.02,
+    "precision_at_10": 0.049,
+    "precision_at_10_pct": 26655.43
+  }
+}

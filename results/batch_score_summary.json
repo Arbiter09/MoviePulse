@@ -1,0 +1,17 @@
+{
+  "model_version": "als-v1",
+  "previous_version": null,
+  "published": true,
+  "top_n": 10,
+  "users_written": 6040,
+  "config": {
+    "rank": 80,
+    "reg_param": 0.08,
+    "max_iter": 15
+  },
+  "timings_seconds": {
+    "train": 13.3,
+    "score": 0.2,
+    "redis_write": 5.3
+  }
+}
