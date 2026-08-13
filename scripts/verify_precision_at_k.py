@@ -77,7 +77,7 @@ def popularity_baseline_p_at_k(train, test, k: int = K) -> float:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rank", type=int, default=100)
+    parser.add_argument("--rank", type=int, default=80, help="CV-selected default; see results/tuning_summary.json")
     parser.add_argument("--reg-param", type=float, default=0.08)
     parser.add_argument("--max-iter", type=int, default=10)
     args = parser.parse_args()
