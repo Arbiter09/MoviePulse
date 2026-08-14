@@ -182,6 +182,15 @@ latency keeps climbing, which is where the service saturates. Any throughput fig
 from this table has to carry the concurrency and latency it was measured at — those three
 numbers are one measurement, not three.
 
+Cross-checked with a second, unrelated tool. `loadtest/locustfile.py` at `-u 8` (its
+`wait_time` is zero, so Locust's "users" really are in-flight requests) measured **96,376
+requests, 0 failures, 3,322 req/s, p95 3 ms, p99 5 ms** — within 5% of the number above.
+Raw output: [`results/locust_stats.csv`](results/locust_stats.csv).
+
+> Locust's `-u` is the reason the old "200 concurrent users" figure was wrong. With think
+> time enabled, 200 users is nowhere near 200 concurrent requests, and quoting it beside a
+> 1 ms p95 describes a system that cannot exist. This service saturates at concurrency 8.
+
 ## Cold start and vector search
 
 An item is **cold** below `COLD_START_MIN_RATINGS` (default 20) training ratings — ALS is
